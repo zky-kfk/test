@@ -1,0 +1,18 @@
+# 忽略 IntelliJ IDEA 的配置文件夹
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# 忽略 Maven 编译产生的 target 文件夹（最重要，里面全是编译后的字节码，很大且不需要版本控制）
+target/
+
+# 忽略本地日志文件
+*.log
+
+# 忽略操作系统生成的临时文件
+.DS_Store
+Thumbs.db
+
+# 忽略本地临时文件
+temp/

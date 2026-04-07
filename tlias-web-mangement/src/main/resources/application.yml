@@ -1,0 +1,56 @@
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/mybatis
+    username: root
+    password: 123456
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 100MB
+  profiles:
+    active: dev
+
+mybatis:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    map-underscore-to-camel-case: true
+
+aliyun:
+  oss:
+    endpoint: https://oss-cn-beijing.aliyuncs.com
+    bucketName: web-tlias-springsoot
+
+#开启事务管理日志
+logging:
+  level:
+    org.springframework.jdbc.support.JdbcTransactionManager: debug
+
+
+---
+# 开发环境
+server:
+  port: 8080
+
+spring:
+  config:
+    activate:
+      on-profile: dev
+---
+# 生产环境
+server:
+  port: 80
+
+spring:
+  config:
+    activate:
+      on-profile: prod
+---
+# 测试环境
+server:
+  port: 8082
+
+spring:
+  config:
+    activate:
+      on-profile: test
